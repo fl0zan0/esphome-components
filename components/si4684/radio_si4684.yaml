@@ -1,0 +1,23 @@
+esphome:
+  name: si4684_radio
+  platform: ESP32
+  board: esp32dev
+
+external_components:
+  - source: https://github.com/fl0zan0/esphome-components/si4684      
+spi:
+  clk_pin: 18
+  mosi_pin: 23
+  miso_pin: 19
+
+sensor:
+  - platform: custom
+    lambda: |-
+      auto si = new SI4684();
+      si->set_cs_pin(new GPIOPin(5, OUTPUT, true));
+      si->set_snr_sensor(new Sensor());
+      App.register_component(si);
+      return {si->snr_sensor_};
+    sensors:
+      name: "SNR DAB"
+
