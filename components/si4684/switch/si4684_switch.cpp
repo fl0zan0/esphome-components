@@ -4,7 +4,7 @@
 namespace esphome {
 namespace si4684 {
 
-static const char *TAG = "tea5767.switch";
+static const char *TAG = "si4684.switch";
 
 void SI4684Switch::dump_config() {
   LOG_SWITCH("", "SI4684 Switch", this);
